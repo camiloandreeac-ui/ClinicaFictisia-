@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel de Administración — Clínica Salud</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Clínica Salud <span style="font-size: 0.8rem; color: var(--muted); font-weight: 400; margin-left: 10px;">| Intranet</span></h1>
+      <nav class="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="equipo.html">Equipo</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="admin.html" class="active btn small">Panel Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="section" style="margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div>
+          <h2>Bienvenido, Administrador</h2>
+          <p class="muted" style="margin: 0;">Gestiona profesionales, servicios y citas desde aquí.</p>
+        </div>
+        <div style="display: flex; gap: 15px;">
+          <div class="card" style="padding: 15px; min-width: 150px; text-align: center;">
+            <strong style="display: block; font-size: 1.5rem; color: var(--accent);">8</strong>
+            <span style="font-size: 0.8rem; color: var(--muted);">Citas Hoy</span>
+          </div>
+          <div class="card" style="padding: 15px; min-width: 150px; text-align: center;">
+            <strong style="display: block; font-size: 1.5rem; color: var(--accent);">4</strong>
+            <span style="font-size: 0.8rem; color: var(--muted);">Doctores Activos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section">
+      
+      <div class="admin-tabs">
+        <button class="tab-admin active" data-tab="profesionales">👨‍⚕️ Profesionales</button>
+        <button class="tab-admin" data-tab="servicios">📋 Servicios</button>
+        <button class="tab-admin" data-tab="citas">📅 Agenda de Citas</button>
+        <button class="tab-admin" data-tab="datos">💾 Base de Datos</button>
+      </div>
+
+      <div id="admin-content">
+        
+        <div id="tab-profesionales" class="admin-panel">
+          <div class="two-col">
+            
+            <form id="person-form" class="card">
+              <h3 style="margin-top: 0; color: var(--accent);">Editar Profesional</h3>
+              <input type="hidden" name="id">
+              
+              <label>Nombre Completo</label>
+              <input name="name" required placeholder="Ej: Dr. Juan Pérez">
+              
+              <label>Especialidad / Rol</label>
+              <input name="role" required placeholder="Ej: Pediatría">
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                  <label>Teléfono</label>
+                  <input name="phone" placeholder="+56 9...">
+                </div>
+                <div>
+                  <label>Correo</label>
+                  <input name="email" type="email" placeholder="@clinica.com">
+                </div>
+              </div>
+
+              <label>Servicios (separados por coma)</label>
+              <input name="services" placeholder="Consulta general, Revisión...">
+              
+              <div class="form-actions" style="margin-top: 20px; display: flex; gap: 10px;">
+                <button type="submit" class="btn" style="flex: 1;">Guardar Cambios</button>
+                <button type="button" id="person-cancel" class="btn alt" style="flex: 1;">Cancelar</button>
+              </div>
+            </form>
+
+            <div class="card">
+              <h3 style="margin-top: 0;">Lista de Doctores</h3>
+              <p class="muted" style="font-size: 0.9rem;">Haz clic en uno para editar.</p>
+              <div id="admin-list" style="max-height: 400px; overflow-y: auto;">
+                <div class="admin-list-item">
+                  <span>Cargando lista...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-servicios" class="admin-panel hidden">
+          <div class="two-col">
+             <form id="service-form" class="card">
+              <h3 style="margin-top: 0; color: var(--accent);">Configurar Servicio</h3>
+              <input type="hidden" name="serviceId">
+              
+              <label>Profesional Asignado</label>
+              <select name="proId" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);">
+                <option disabled selected>Seleccione un doctor...</option>
+                </select>
+
+              <label>Título del Servicio</label>
+              <input name="title" required placeholder="Ej: Fisioterapia Avanzada">
+              
+              <label>Descripción Corta</label>
+              <textarea name="description" rows="4" placeholder="Detalles del tratamiento..."></textarea>
+              
+              <div class="form-actions" style="margin-top: 20px;">
+                <button type="submit" class="btn">Guardar Servicio</button>
+              </div>
+            </form>
+
+            <div class="card">
+              <h3>Servicios Actuales</h3>
+              <div id="services-admin-list">
+                 <p class="muted">Selecciona un doctor para ver sus servicios.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-citas" class="admin-panel hidden">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+              <h3>Agenda de Citas</h3>
+              <button class="btn small alt">Descargar Reporte</button>
+            </div>
+            
+            <div id="appointments-list">
+              <table class="appointments-table">
+                <thead>
+                  <tr>
+                    <th>Paciente</th>
+                    <th>Doctor</th>
+                    <th>Fecha/Hora</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>María González</strong></td>
+                    <td>Dr. Elena Miró</td>
+                    <td>12 Oct - 10:00 AM</td>
+                    <td><span class="status-badge status-confirmed">Confirmada</span></td>
+                    <td><button class="btn small alt">Ver</button></td>
+                  </tr>
+                  <tr>
+                    <td>Pedro Pascal</td>
+                    <td>Lic. Javier Soto</td>
+                    <td>12 Oct - 11:30 AM</td>
+                    <td><span class="status-badge status-pending">Pendiente</span></td>
+                    <td><button class="btn small alt">Ver</button></td>
+                  </tr>
+                  <tr>
+                    <td>Luisa Lane</td>
+                    <td>Dr. Marco Fuentes</td>
+                    <td>13 Oct - 09:00 AM</td>
+                    <td><span class="status-badge status-cancelled">Cancelada</span></td>
+                    <td><button class="btn small alt">Ver</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-datos" class="admin-panel hidden">
+          <div class="card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <h3>Gestión de Base de Datos</h3>
+            <p class="muted">Importa o exporta la configuración completa de la clínica (formato JSON).</p>
+            
+            <div style="margin: 30px 0; display: flex; flex-direction: column; gap: 15px; align-items: center;">
+              <button id="export-json" class="btn alt" style="width: 250px;">⬇️ Exportar Copia de Seguridad</button>
+              
+              <div style="width: 100%; height: 1px; background: var(--border); margin: 10px 0;"></div>
+              
+              <label for="import-file" class="btn" style="width: 250px; cursor: pointer;">⬆️ Restaurar Copia (JSON)</label>
+              <input id="import-file" type="file" accept="application/json" style="display: none;">
+              
+              <button id="reset-data" class="btn small" style="background: #ef4444; color: white; border: none; margin-top: 20px;">⚠️ Restablecer a Valores de Fábrica</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content" style="display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap">
+        <div>
+          <strong>Clínica Salud</strong><br>
+          <span style="color: #64748b; font-size: 0.9rem;">Panel de uso interno exclusivo.</span>
+        </div>
+        <div style="text-align: right; font-size: 0.9rem; color: var(--muted);">
+          Versión 2.0.1
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.tab-admin');
+      const panels = document.querySelectorAll('.admin-panel');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          // 1. Quitar active de todos
+          tabs.forEach(t => t.classList.remove('active'));
+          panels.forEach(p => p.classList.add('hidden'));
+
+          // 2. Activar el clickeado
+          tab.classList.add('active');
+          const target = tab.getAttribute('data-tab');
+          document.getElementById(`tab-${target}`).classList.remove('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

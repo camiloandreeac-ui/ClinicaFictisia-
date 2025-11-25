@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Clínica Salud — Inicio y Nosotros</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <style>
+        /* --- ESTILOS ESPECÍFICOS DE LA PÁGINA --- */
+        .text-justify { text-align: justify; }
+        .history-img { width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .highlight { color: #2c7a7b; font-weight: bold; }
+        .hidden { display: none !important; }
+
+        /* --- ESTILOS DEL MODAL (Para mantener la demostración autocontenida) --- */
+        .modal { 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.6); /* Oscurecer más el fondo */
+        }
+        .modal-content { 
+            background-color: #fefefe; 
+            margin: 8% auto; /* Ajuste margen para centrar mejor */
+            padding: 30px; /* Más padding */
+            border: 1px solid #ddd; 
+            width: 90%; 
+            max-width: 450px; /* Ligeramente más ancho */
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .modal-content input, 
+        .modal-content button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px; /* Más espacio */
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .modal-content input {
+            border: 1px solid #ccc;
+        }
+        .modal-content button {
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        #login-form button {
+            background-color: #007bff;
+        }
+        #login-form button:hover {
+            background-color: #0056b3;
+        }
+        #register-client-form button {
+            background-color: #28a745; /* Color más estándar de "Success" */
+        }
+        #register-client-form button:hover {
+            background-color: #1e7e34;
+        }
+        .close { 
+            color: #aaa; 
+            float: right; 
+            font-size: 32px; /* Más grande */
+            font-weight: bold; 
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="brand">Clínica Salud</h1>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Inicio</a>
+                <a href="equipo.html">Equipo</a>
+                <a href="servicios.html">Servicios</a>
+                
+                <button id="login-toggle-btn" 
+                    onclick="document.getElementById('login-modal').style.display='block';" 
+                    class="btn small" 
+                    aria-controls="login-modal"
+                    aria-expanded="false"
+                    style="margin-left: 10px;">
+                    Inicio de Sesión / Registro
+                </button>
+                <button id="logout-btn" class="btn small hidden" style="margin-left: 10px;">
+                    Logout
+                </button>
+                
+                <a href="admin.html" class="btn small">Panel Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Bienvenidos a Clínica Salud</h2>
+            <p>Somos una clínica integral que ofrece atención médica, terapia y servicios especializados. Donde la ciencia se encuentra con la empatía.</p>
+
+            <div class="hero-gallery">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=400&q=80" alt="Consulta médica moderna"/>
+                    <figcaption>Atención personalizada</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=80" alt="Tecnología y Salud"/>
+                    <figcaption>Tecnología avanzada</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1599042581628-97e062489c77?auto=format&fit=crop&w=400&q=80" alt="Fisioterapeuta asistiendo a paciente en ejercicios de rehabilitación"/>
+                    <figcaption>Bienestar integral</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="section">
+            <div class="two-col">
+                <div class="text-content">
+                    <h2>Nuestra Historia</h2>
+                    <h3 class="highlight">De una pequeña casa familiar a un centro de salud integral.</h3>
+                    
+                    <p class="text-justify">
+                        Todo comenzó en <strong>1998</strong>, cuando los doctores Elena Miró y Carlos Fuentes decidieron restaurar una antigua casona en el centro de la ciudad. Su sueño no era solo curar enfermedades, sino tratar a las personas con la dignidad y el tiempo que merecen.
+                    </p>
+                    <p class="text-justify">
+                        Lo que inició con apenas dos consultorios y una sala de espera improvisada, pronto se convirtió en un refugio para la comunidad. La filosofía era simple: <em>"Escuchar antes de recetar"</em>.
+                    </p>
+                    <p class="text-justify">
+                        Hoy, más de 25 años después, <strong>Clínica Salud</strong> ha crecido en infraestructura y tecnología, pero mantenemos intacto ese espíritu fundacional. No somos solo un edificio de médicos; somos una familia de profesionales dedicados a cuidar de la tuya.
+                    </p>
+                </div>
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" alt="Pasillo de la clínica original renovada" class="history-img">
+                </div>
+            </div>
+        </section>
+        
+        <hr>
+
+        <section class="section">
+            <div class="two-col">
+                <div class="image-content">
+                    <img src="https://images.unsplash.com/photo-1599042581628-97e062489c77?auto=format&fit=crop&w=600&q=80" alt="Fisioterapeuta asistiendo a paciente con ligas de resistencia" class="history-img">
+                </div>
+                <div class="text-content">
+                    <h2>Bienestar Integral y Rehabilitación</h2>
+                    <h3 class="highlight">Recupera tu movimiento, restaura tu vida.</h3>
+                    <p class="text-justify">
+                        En Clínica Salud, entendemos que la recuperación es un viaje integral. Nuestra área de rehabilitación está diseñada para ofrecer un acompañamiento completo, desde la fisioterapia hasta terapias ocupacionales y de lenguaje, adaptándonos a las necesidades específicas de cada paciente.
+                    </p>
+                    <p class="text-justify">
+                        Contamos con un equipo de <strong class="highlight">especialistas dedicados</strong> que utilizan las técnicas más avanzadas para ayudarte a recuperar la movilidad, reducir el dolor y mejorar tu calidad de vida. Creemos firmemente en el poder de un enfoque holístico para el bienestar, donde tu salud física y emocional son nuestra prioridad.
+                    </p>
+                    <p class="text-justify">
+                        Ya sea después de una lesión, una cirugía o para manejar una condición crónica, estamos aquí para guiarte en cada paso de tu <strong class="highlight">camino hacia la recuperación y el bienestar duradero</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© Clínica Salud — Cuidando historias desde 1998</p>
+        </div>
+    </footer>
+
+    <div id="login-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display: none;">
+        <div class="modal-content">
+            <span id="close-login-modal-btn" class="close" aria-label="Cerrar">&times;</span>
+            
+            <div id="login-view" class="modal-view">
+                <h2 id="modal-title" style="color: #007bff; text-align: center;">🚪 Iniciar Sesión</h2>
+                <p style="margin-bottom: 20px; font-size: 0.9em; color: #666; text-align: center;">
+                    Ingresa con tu correo y contraseña.
+                </p>
+                <form id="login-form">
+                    <input type="text" id="login-username" name="username" placeholder="Correo electrónico o Usuario" required>
+                    <input type="password" id="login-password" name="password" placeholder="Contraseña" required>
+                    <button type="submit">Entrar al Sistema</button>
+                </form>
+                
+                <hr style="margin: 20px 0; border-top: 1px solid #eee;">
+                <p style="text-align: center; margin-bottom: 10px;">¿Aún no tienes cuenta?</p>
+                <button class="tab-btn" data-target="register-view" style="background-color: #28a745; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 4px; width: 100%; opacity: 0.9;">
+                    Registrarme como Cliente
+                </button>
+            </div>
+
+            <div id="register-view" class="modal-view hidden">
+                <h2 style="color: #28a745; text-align: center;">📝 Registro de Clientes</h2>
+                <p style="margin-bottom: 20px; font-size: 0.9em; color: #666; text-align: center;">
+                    Crea tu cuenta básica para reservar citas.
+                </p>
+                <form id="register-client-form">
+                    <input type="text" name="name" placeholder="Tu Nombre Completo" required>
+                    <input type="email" name="email" placeholder="Tu Email (Será tu Usuario)" required>
+                    <input type="password" name="password" placeholder="Crea una Contraseña" required>
+                    <button type="submit" style="background-color: #28a745;">Crear Cuenta</button>
+                </form>
+
+                <hr style="margin: 20px 0; border-top: 1px solid #eee;">
+                <p style="text-align: center; margin-bottom: 10px;">¿Ya tienes una cuenta?</p>
+                <button class="tab-btn" data-target="login-view" style="background-color: #007bff; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 4px; width: 100%; opacity: 0.9;">
+                    Iniciar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Alterna la vista activa dentro del modal (Login o Registro).
+         * @param {string} targetId - El ID de la vista a mostrar ('login-view' o 'register-view').
+         */
+        function switchModalView(targetId) {
+            // Oculta todas las vistas y muestra solo el objetivo
+            document.querySelectorAll('.modal-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            document.getElementById(targetId).classList.remove('hidden');
+            
+            // Enfocar el primer input del formulario al cambiar de vista para mejorar UX
+            const firstInput = document.querySelector(`#${targetId} input`);
+            if(firstInput) firstInput.focus();
+        }
+
+        // Función para ocultar el modal
+        function hideLoginModal() {
+            const modal = document.getElementById('login-modal');
+            if (modal) {
+                modal.style.display = "none";
+                document.getElementById('login-toggle-btn').setAttribute('aria-expanded', 'false');
+                // Opcional: Volver a la vista de Login al cerrar
+                switchModalView('login-view'); 
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('login-modal');
+            const closeBtn = document.getElementById('close-login-modal-btn');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+
+            // 1. Manejar la alternancia de vistas con los botones inferiores
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => switchModalView(btn.dataset.target));
+            });
+
+            // 2. Lógica para cerrar el modal
+            if (closeBtn && modal) {
+                closeBtn.onclick = hideLoginModal;
+                
+                window.onclick = function(event) {
+                    if (event.target === modal) {
+                        hideLoginModal();
+                    }
+                }
+                
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.style.display === 'block') {
+                        hideLoginModal();
+                    }
+                });
+            }
+            
+            // 3. Modificar el botón principal para abrir y activar la vista por defecto (Login)
+            const mainLoginBtn = document.getElementById('login-toggle-btn');
+            if (mainLoginBtn) {
+                mainLoginBtn.onclick = function() {
+                    modal.style.display = 'block';
+                    this.setAttribute('aria-expanded', 'true');
+                    // Siempre mostrar la vista de Login al abrir el modal
+                    switchModalView('login-view');
+                };
+            }
+        });
+    </script>
+
+</body>
+</html>

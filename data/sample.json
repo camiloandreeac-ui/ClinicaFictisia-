@@ -1,0 +1,7 @@
+{
+  "professionals": [
+    { "id": "p-1", "name": "Dra. Ana López", "role": "Medicina General", "phone": "+1123456789", "email": "ana.lopez@clinica.com", "services": ["Consulta general", "Chequeo anual"] },
+    { "id": "p-2", "name": "Dr. José Pérez", "role": "Fisioterapia", "phone": "+1123456790", "email": "jose.perez@clinica.com", "services": ["Terapia física", "Rehabilitación"] }
+  ]
+  
+}

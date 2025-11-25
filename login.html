@@ -1,0 +1,47 @@
+<div id="login-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span id="close-login-modal-btn" class="close">&times;</span>
+        
+        <h2 style="color: #007bff;">🚪 Iniciar Sesión (Doctores/Admin)</h2>
+        <form id="login-form">
+            <p style="margin-bottom: 15px; font-size: 0.9em; color: #666;">
+                Acceso restringido para profesionales y asistentes.
+            </p>
+            <input type="text" name="username" placeholder="Usuario/Email/ID de Doctor" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit" style="background-color: #007bff;">Entrar al Sistema</button>
+        </form>
+
+        <hr style="margin: 20px 0; border-top: 1px solid #eee;">
+
+        <h2 style="color: #4CAF50;">📝 Registro de Clientes</h2>
+        <p style="margin-bottom: 15px; font-size: 0.9em; color: #666;">
+            Regístrate para agendar citas rápidamente y guardar tus datos.
+        </p>
+        <form id="register-client-form">
+            <input type="text" name="name" placeholder="Tu Nombre Completo" required>
+            <input type="email" name="email" placeholder="Tu Email (Será tu Usuario)" required>
+            <input type="password" name="password" placeholder="Crea una Contraseña" required>
+            <button type="submit" style="background-color: #4CAF50;">Registrarme como Cliente</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Lógica para cerrar el modal de Login/Registro al hacer clic en la "X" o fuera del modal
+    document.addEventListener('DOMContentLoaded', () => {
+        const modal = document.getElementById('login-modal');
+        const closeBtn = document.getElementById('close-login-modal-btn');
+
+        if (closeBtn && modal) {
+            closeBtn.onclick = function() {
+                modal.style.display = "none";
+            }
+            window.onclick = function(event) {
+                if (event.target === modal) {
+                    modal.style.display = "none";
+                }
+            }
+        }
+    });
+</script>

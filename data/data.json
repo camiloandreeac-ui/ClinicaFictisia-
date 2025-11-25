@@ -1,0 +1,70 @@
+
+{
+    "users": [
+        {
+            "id": "a-1001",
+            "name": "Admin Principal",
+            "email": "admin@clinica.com",
+            "password": "hashed_admin_pwd",
+            "role": "admin",
+            "phone": "555-1001"
+        },
+        {
+            "id": "d-2005",
+            "name": "Dr. Elena Miró",
+            "email": "elena.m@clinica.com",
+            "password": "hashed_doctor_pwd",
+            "role": "doctor",
+            "phone": "555-2005",
+            "services": ["s-001", "s-003"],
+            "schedule": [
+                { "day": "Mon", "start": "09:00", "end": "17:00" },
+                { "day": "Wed", "start": "09:00", "end": "17:00" }
+            ]
+        },
+        {
+            "id": "c-3012",
+            "name": "Pedro Gámez",
+            "email": "pedro.g@email.com",
+            "password": "hashed_client_pwd",
+            "role": "client",
+            "phone": "555-3012"
+        }
+    ],
+    "services": [
+        {
+            "id": "s-001",
+            "name": "Medicina General",
+            "description": "Consulta y chequeo anual.",
+            "price": 45.00,
+            "duration": 45
+        },
+        {
+            "id": "s-002",
+            "name": "Fisioterapia",
+            "description": "Sesión de rehabilitación.",
+            "price": 60.00,
+            "duration": 60
+        },
+        {
+            "id": "s-003",
+            "name": "Cardiología",
+            "description": "Examen cardiovascular completo.",
+            "price": 85.00,
+            "duration": 60
+        }
+    ],
+    "appointments": [
+        {
+            "id": "app-4001",
+            "clientId": "c-3012",
+            "doctorId": "d-2005",
+            "serviceId": "s-001",
+            "date": "2025-12-15",
+            "time": "10:30",
+            "duration": 45,
+            "status": "confirmed",
+            "notes": ""
+        }
+    ]
+}
